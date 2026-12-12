@@ -1,0 +1,88 @@
+{
+  "defaultModel": "haiku",
+  "maxSteps": 24,
+  "nodes": {
+    "orquestrador": {
+      "role": "Coordena o fluxo inteiro; conhece todos os nós de todas as ramificações",
+      "branch": "—"
+    },
+    "analista": {
+      "role": "Analisa requisitos e especifica o trabalho",
+      "branch": "principal",
+      "reviewer": "revisor_analista",
+      "tools": ["Read", "Write", "Edit", "Bash", "Glob", "Grep"],
+      "permissionMode": "bypassPermissions"
+    },
+    "backend": {
+      "role": "Implementa o backend",
+      "branch": "principal",
+      "reviewer": "revisor_backend",
+      "tools": ["Read", "Write", "Edit", "Bash", "Glob", "Grep"],
+      "permissionMode": "bypassPermissions"
+    },
+    "tester": {
+      "role": "Cria e avalia os testes",
+      "branch": "principal",
+      "reviewer": "revisor_tester",
+      "tools": ["Read", "Write", "Edit", "Bash", "Glob", "Grep"],
+      "permissionMode": "bypassPermissions"
+    },
+    "frontend": {
+      "role": "Implementa o frontend (exemplo de ramificação)",
+      "branch": "secundario",
+      "reviewer": "revisor_frontend",
+      "tools": ["Read", "Write", "Edit", "Bash", "Glob", "Grep"],
+      "permissionMode": "bypassPermissions"
+    },
+    "revisor_analista": {
+      "role": "Revisa o trabalho do analista",
+      "branch": "principal",
+      "prompt": "revisor",
+      "tools": ["Read", "Glob", "Grep"]
+    },
+    "revisor_backend": {
+      "role": "Revisa o trabalho do backend",
+      "branch": "principal",
+      "prompt": "revisor",
+      "tools": ["Read", "Glob", "Grep"]
+    },
+    "revisor_tester": {
+      "role": "Revisa o trabalho do tester",
+      "branch": "principal",
+      "prompt": "revisor",
+      "tools": ["Read", "Glob", "Grep"]
+    },
+    "revisor_frontend": {
+      "role": "Revisa o trabalho do frontend",
+      "branch": "secundario",
+      "prompt": "revisor",
+      "tools": ["Read", "Glob", "Grep"]
+    },
+    "audio": {
+      "role": "Mede o delay de reprodução do áudio (TTS/streaming) do jerico com evidências",
+      "branch": "jerico",
+      "reviewer": "revisor_audio",
+      "tools": ["Read", "Write", "Edit", "Bash", "Glob", "Grep"],
+      "permissionMode": "bypassPermissions"
+    },
+    "revisor_audio": {
+      "role": "Revisa o relatório de latência de áudio",
+      "branch": "jerico",
+      "prompt": "revisor",
+      "tools": ["Read", "Glob", "Grep"]
+    },
+    "tools": {
+      "role": "Verifica a acurácia das tools do agente do jerico (browser/shell), sem alterar o código",
+      "branch": "jerico",
+      "reviewer": "revisor_tools",
+      "tools": ["Read", "Glob", "Grep", "Bash"],
+      "permissionMode": "bypassPermissions"
+    },
+    "revisor_tools": {
+      "role": "Revisa a verificação de acurácia das tools",
+      "branch": "jerico",
+      "prompt": "revisor",
+      "tools": ["Read", "Glob", "Grep"]
+    }
+  }
+}

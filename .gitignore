@@ -1,0 +1,11 @@
+# state runtime do fluxo (sessions, logs, archives, evidências) — não genérico
+state/
+
+# artefatos de tarefas executadas
+workspace/
+
+# junk
+node_modules/
+npm-debug.log*
+.DS_Store
+Thumbs.db

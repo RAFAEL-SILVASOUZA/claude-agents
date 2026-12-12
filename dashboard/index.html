@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>agent flow · control room</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <div class="brand">AGENT<b>FLOW</b><em id="proj"></em></div>
+  <div class="stats">
+    <span id="live" class="badge off">sem sinal</span>
+    <span id="steps" class="stat"></span>
+    <span id="elapsed" class="stat"></span>
+    <span id="clock" class="stat"></span>
+    <button id="btn-stop" hidden>interromper</button>
+    <button id="btn-entrega" hidden>entrega</button>
+  </div>
+</header>
+
+<main>
+  <section id="graph-wrap" aria-label="grafo de nós">
+    <div id="zoom-ctl">
+      <button id="z-in" title="aproximar">+</button>
+      <button id="z-out" title="afastar">−</button>
+      <button id="z-fit" title="ajustar visão">⤾</button>
+    </div>
+    <div id="legend">
+      <span><i class="dot-orch"></i>orquestração</span>
+      <span><i class="dot-work"></i>trabalho</span>
+      <span><i class="dot-rev"></i>revisão</span>
+      <span class="hint">roda = zoom · arraste = pan · duplo clique no nó = focar</span>
+    </div>
+    <svg id="graph" role="img"></svg>
+    <div id="empty" hidden>
+      sem sinal — inicie um fluxo com <code>node flow.mjs start …</code>
+      <span>ou aponte este painel a um projeto: <code>node dashboard.mjs --project D:/projetos/&lt;proj&gt;</code></span>
+    </div>
+  </section>
+
+  <div id="resizer" role="separator" aria-orientation="vertical" title="arraste para redimensionar"></div>
+
+  <aside id="inspector" aria-label="inspetor de nó">
+    <div id="insp-head">clique em um nó do grafo</div>
+    <div id="insp-meta"></div>
+    <div id="feed" tabindex="0"></div>
+  </aside>
+</main>
+
+<footer id="ticker" aria-label="eventos recentes"></footer>
+
+<div id="entrega-modal" hidden>
+  <div class="entrega-box">
+    <pre id="entrega-pre"></pre>
+    <button id="entrega-close">fechar</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
