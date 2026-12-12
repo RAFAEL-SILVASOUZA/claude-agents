@@ -15,12 +15,13 @@ const FLOW = JSON.parse(fs.readFileSync(path.join(ROOT, 'flow.json'), 'utf8'));
 /* ------------------------------------------------------------- CLI args */
 
 const argv = process.argv.slice(2);
-const flags = { fresh: false, project: null, noDash: false };
+const flags = { fresh: false, project: null, noDash: false, noBrowser: false };
 const rest = [];
 for (let i = 0; i < argv.length; i++) {
   if (argv[i] === '--fresh') flags.fresh = true;
   else if (argv[i] === '--project') flags.project = argv[++i];
   else if (argv[i] === '--no-dash') flags.noDash = true;
+  else if (argv[i] === '--no-browser') flags.noBrowser = true;
   else rest.push(argv[i]);
 }
 const cmd = rest[0];
@@ -75,6 +76,16 @@ function systemPromptFor(node) {
     `## Nós conhecidos (todas as ramificações)\n${nodeMapText()}`,
   ];
   return parts.join('\n\n');
+}
+
+/* Se a tarefa for o caminho de um .md existente, lê o arquivo — às vezes o
+   usuário já tem as instruções em markdown. */
+function expandTask(arg) {
+  const a = arg.trim();
+  if (!/\.md$/i.test(a)) return a;
+  const p = path.resolve(a);
+  if (!fs.existsSync(p)) throw new Error(`arquivo de tarefa não encontrado: ${p}`);
+  return fs.readFileSync(p, 'utf8');
 }
 
 function tryParse(text) {
@@ -191,7 +202,7 @@ async function start(task) {
 
   let dash = null;
   if (!flags.noDash) {
-    dash = await startServer({ root: ROOT, store, flow: FLOW, projectDir, onStop: abort });
+    dash = await startServer({ root: ROOT, store, flow: FLOW, projectDir, onStop: abort, openBrowser: !flags.noBrowser });
     dash.state.running = true;
     console.log(`dashboard para este fluxo: http://localhost:${dash.port}  (Ctrl+C encerra)`);
   }
@@ -303,7 +314,14 @@ if (cmd === 'start') {
     const a = reset();
     console.log(`state arquivado em ${path.relative(ROOT, a)} — fluxo limpo`);
   }
-  start(args.join(' ')).catch((e) => {
+  let task;
+  try {
+    task = args.length === 1 ? expandTask(args.join(' ')) : args.join(' ');
+  } catch (e) {
+    console.error('erro:', e.message);
+    process.exit(1);
+  }
+  start(task).catch((e) => {
     console.error('erro:', e.message);
     process.exit(1);
   });
@@ -311,7 +329,14 @@ if (cmd === 'start') {
   const a = reset();
   console.log(`state arquivado em ${path.relative(ROOT, a)} — fluxo limpo`);
 } else if (cmd === 'say') {
-  say(args[0], args.slice(1).join(' ')).catch((e) => {
+  let msg;
+  try {
+    msg = args.length === 2 ? expandTask(args[1]) : args.slice(1).join(' ');
+  } catch (e) {
+    console.error('erro:', e.message);
+    process.exit(1);
+  }
+  say(args[0], msg).catch((e) => {
     console.error('erro:', e.message);
     process.exit(1);
   });
@@ -320,7 +345,7 @@ if (cmd === 'start') {
 } else {
   console.log(
     'uso:\n' +
-      '  node flow.mjs start "<tarefa>"                     inicia o fluxo pelo orquestrador\n' +
+      '  node flow.mjs start "<tarefa>"                     inicia o fluxo pelo orquestrador (ou caminho de um .md com as instruções)\n' +
       '  node flow.mjs start --project D:/projetos/<proj> "<tarefa>"   fluxo num projeto real\n' +
       '  node flow.mjs start --fresh "<tarefa>"             inicia archivando o state anterior\n' +
       '  node flow.mjs reset [--project <dir>]              arquiva o state (limpa o fluxo)\n' +

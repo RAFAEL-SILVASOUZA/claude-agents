@@ -38,6 +38,7 @@ JSON de saída; o coordenador salva tudo em `state/agents.json` e a retomada é
 
 ```bash
 node flow.mjs start "<tarefa>"            # o usuário chama o orquestrador
+node flow.mjs start ./instrucoes.md       # a tarefa pode ser um .md com as instruções
 node flow.mjs start --fresh "<tarefa>"    # idem, archivando o state anterior
 node flow.mjs reset                       # arquiva state/ (limpa o fluxo)
 node flow.mjs say <no> "<msg>"            # fala com um nó específico
@@ -100,9 +101,9 @@ node dashboard.mjs --port 5000                    # porta padrão: 4173
 ```
 
 Na prática o comando standalone é opcional: **`flow.mjs start` sobe o
-dashboard do fluxo automaticamente** (porta 4173, avança se ocupada) e o
-mantém no ar após `finish`/abort para auditoria — `Ctrl+C` encerra,
-`--no-dash` desliga.
+dashboard do fluxo automaticamente** (porta 4173, avança se ocupada), **abre o
+browser** sozinho e o mantém no ar após `finish`/abort para auditoria —
+`Ctrl+C` encerra, `--no-dash` desliga, `--no-browser` não abre o browser.
 
 Abra `http://localhost:4173`. Tema escuro, tempo real (SSE sobre
 `state/events.jsonl`):
