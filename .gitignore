@@ -9,3 +9,6 @@ node_modules/
 npm-debug.log*
 .DS_Store
 Thumbs.db
+# tarefas de trabalho e config da máquina
+/tarefas/
+/flow.local.json
